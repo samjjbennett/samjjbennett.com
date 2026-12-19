@@ -22,17 +22,6 @@
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
 
   // ----------------------------------------
-  // Live local time in Tennessee
-  // ----------------------------------------
-  const clock = document.getElementById('clock');
-  const fmt = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', second: '2-digit',
-  });
-  const tick = () => { clock.textContent = fmt.format(new Date()); };
-  tick();
-  setInterval(tick, 1000);
-
-  // ----------------------------------------
   // Scroll progress + nav state
   // ----------------------------------------
   const nav = document.getElementById('nav');
