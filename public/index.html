@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sam Bennett — Senior Full-Stack & Mobile Engineer</title>
-  <meta name="description" content="Senior full-stack and mobile engineer with 10+ years delivering production web and native apps. Specializing in React, Next.js, Node.js, React Native, and AWS.">
+  <title>Sam Bennett — Senior Fullstack Engineer</title>
+  <meta name="description" content="Sam Bennett is a senior full-stack and mobile engineer with 10+ years shipping production web and native apps. Currently building the trading-card marketplace at Alt.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://samjjbennett.com">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://samjjbennett.com">
-  <meta property="og:title" content="Sam Bennett — Senior Full-Stack & Mobile Engineer">
-  <meta property="og:description" content="Senior full-stack and mobile engineer with 10+ years delivering production web and native apps. Specializing in React, Next.js, Node.js, React Native, and AWS.">
+  <meta property="og:title" content="Sam Bennett — Senior Fullstack Engineer">
+  <meta property="og:description" content="Senior full-stack and mobile engineer with 10+ years shipping production web and native apps. Currently building the trading-card marketplace at Alt.">
   <meta property="og:image" content="https://samjjbennett.com/assets/profile.png">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Sam Bennett — Senior Full-Stack & Mobile Engineer">
-  <meta name="twitter:description" content="Senior full-stack and mobile engineer with 10+ years delivering production web and native apps.">
+  <meta name="twitter:title" content="Sam Bennett — Senior Fullstack Engineer">
+  <meta name="twitter:description" content="Senior full-stack and mobile engineer with 10+ years shipping production web and native apps.">
   <meta name="twitter:image" content="https://samjjbennett.com/assets/profile.png">
 
   <!-- Structured Data -->
@@ -27,7 +29,8 @@
     "@type": "Person",
     "name": "Sam Bennett",
     "url": "https://samjjbennett.com",
-    "jobTitle": "Senior Full-Stack & Mobile Engineer",
+    "jobTitle": "Senior Fullstack Engineer",
+    "worksFor": { "@type": "Organization", "name": "Alt" },
     "sameAs": [
       "https://github.com/samjjbennett",
       "https://www.linkedin.com/in/samjjbennett/"
@@ -42,454 +45,236 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/favicon.ico">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Navigation -->
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="#hero" class="nav-logo">
-        <span class="logo-bracket">{</span> SB <span class="logo-bracket">}</span>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
-      </ul>
-    </div>
-  </nav>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 
-  <!-- Hero Section -->
-  <section class="hero" id="hero">
-    <div class="hero-bg">
-      <div class="hero-grid"></div>
-      <div class="hero-glow hero-glow-1"></div>
-      <div class="hero-glow hero-glow-2"></div>
-      <div class="hero-glow hero-glow-3"></div>
-    </div>
-    <div class="hero-content">
-      <h1 class="hero-title fade-up">
-        Hi, I'm <span class="gradient-text">Sam Bennett</span>
-      </h1>
-      <div class="hero-typing fade-up">
-        <span class="typing-prefix">I build </span>
-        <span class="typing-text" id="typingText"></span>
-        <span class="typing-cursor">|</span>
-      </div>
-      <p class="hero-subtitle fade-up">
-        Senior full-stack & mobile engineer with 10+ years delivering production web and native apps end-to-end.
-        Architect across React, Node.js, and React Native with deep AWS expertise.
-      </p>
-      <div class="hero-actions fade-up">
-        <a href="#experience" class="btn btn-primary">
-          View My Work
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-        </a>
-        <a href="#contact" class="btn btn-outline">Contact Me</a>
-      </div>
-      <div class="hero-stats fade-up">
-        <div class="stat">
-          <span class="stat-number">10+</span>
-          <span class="stat-label">Years Experience</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-number">Lead</span>
-          <span class="stat-label">Architect</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-number">Full</span>
-          <span class="stat-label">Stack + Mobile</span>
-        </div>
-      </div>
-    </div>
-  </section>
+  <header class="nav" id="nav">
+    <a href="#top" class="mark">Sam Bennett</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#impact">Impact</a>
+      <a href="#stack">Stack</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </header>
 
-  <!-- About Section -->
-  <section class="section about" id="about">
-    <div class="container">
-      <div class="section-header fade-up">
-        <span class="section-tag">01 / About</span>
-        <h2 class="section-title">A bit about <span class="gradient-text">me</span></h2>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero band">
+      <div class="hero-text">
+        <p class="status"><span class="dot" aria-hidden="true"></span> Senior Fullstack Engineer at Alt</p>
+        <h1 class="name" aria-label="Sam Bennett">
+          <span class="line"><span class="word">Sam</span></span>
+          <span class="line"><span class="word">Bennett</span></span>
+        </h1>
+        <p class="lede">I build web and native apps end to end. Ten years of shipping production software across React, Node.js and native iOS and Android, now powering the trading-card marketplace at Alt.</p>
+        <div class="actions">
+          <a href="#work" class="btn btn-solid">See the work <span aria-hidden="true">↓</span></a>
+          <a href="mailto:samjjbennett@gmail.com" class="btn btn-line">samjjbennett@gmail.com</a>
+        </div>
       </div>
-      <div class="about-grid">
-        <div class="about-image-wrapper fade-up">
-          <div class="about-image">
-            <img src="assets/profile.png" alt="Sam Bennett">
-          </div>
-          <div class="about-image-accent"></div>
-        </div>
-        <div class="about-content fade-up">
-          <p class="about-text">
-            I'm a senior full-stack and mobile engineer with over a decade of experience shipping production
-            applications across web, <strong>native Android (Kotlin/Java)</strong>, <strong>native iOS (Swift)</strong>,
-            and <strong>React Native</strong>&mdash;from concept through store release.
-          </p>
-          <p class="about-text">
-            As a lead architect, I work across <strong>React/Next.js</strong>, <strong>Node.js (Fastify)</strong>,
-            and AWS, building everything from media pipelines with FFmpeg to scalable backend services.
-            I'm driven by clean architecture, performance, and rapid iteration.
-          </p>
-          <p class="about-text">
-            I'm also deeply invested in the <strong>AI-augmented development</strong> space&mdash;actively integrating
-            tools like Claude Code and Cursor into my workflows and exploring how AI will reshape the way
-            we build products. I believe the developers who thrive next will be the ones who learn to
-            collaborate with these tools, not compete with them.
-          </p>
-          <div class="about-details">
-            <div class="detail">
-              <span class="detail-label">Work Style</span>
-              <span class="detail-value">Remote</span>
-            </div>
-            <div class="detail">
-              <span class="detail-label">Experience</span>
-              <span class="detail-value">10+ Years</span>
-            </div>
-            <div class="detail">
-              <span class="detail-label">Focus</span>
-              <span class="detail-value">Full-Stack & Mobile</span>
-            </div>
-          </div>
-        </div>
+      <figure class="portrait">
+        <div class="portrait-block" aria-hidden="true"></div>
+        <img src="assets/profile.jpg" alt="Sam Bennett" width="1000" height="995">
+        <figcaption>
+          <span>Lewisburg, Tennessee</span>
+          <span><time id="clock">—</time> local</span>
+        </figcaption>
+      </figure>
+      <dl class="facts">
+        <div><dt>Now</dt><dd>Alt, the trading-card marketplace</dd></div>
+        <div><dt>Before</dt><dd>Six years leading web and mobile at SPARQ</dd></div>
+        <div><dt>Works</dt><dd>Remote, full stack and mobile</dd></div>
+      </dl>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-label="Technologies">
+      <div class="marquee-track">
+        <span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>Fastify</span><span>React Native</span><span>Swift</span><span>Kotlin</span><span>AWS</span><span>FFmpeg</span><span>MySQL</span><span>Redis</span><span>Claude Code</span>
+        <span aria-hidden="true">TypeScript</span><span aria-hidden="true">React</span><span aria-hidden="true">Next.js</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">Fastify</span><span aria-hidden="true">React Native</span><span aria-hidden="true">Swift</span><span aria-hidden="true">Kotlin</span><span aria-hidden="true">AWS</span><span aria-hidden="true">FFmpeg</span><span aria-hidden="true">MySQL</span><span aria-hidden="true">Redis</span><span aria-hidden="true">Claude Code</span>
       </div>
     </div>
-  </section>
 
-  <!-- Experience Section -->
-  <section class="section experience" id="experience">
-    <div class="container">
-      <div class="section-header fade-up">
-        <span class="section-tag">02 / Experience</span>
-        <h2 class="section-title">Where I've <span class="gradient-text">worked</span></h2>
+    <!-- Impact -->
+    <section class="impact band" id="impact">
+      <h2 class="section-title">Impact at Alt</h2>
+      <div class="stats">
+        <div class="stat">
+          <p class="num"><span data-count="6">6</span>×</p>
+          <p>faster sold-listing search after leading the marketplace search rebuild across mobile and web.</p>
+        </div>
+        <div class="stat">
+          <p class="num"><span data-count="5">5</span>×</p>
+          <p>capacity to spare while handling twice the peak auction traffic.</p>
+        </div>
+        <div class="stat">
+          <p class="num"><span data-count="10">10</span>×</p>
+          <p>more malicious traffic blocked after hardening platform security.</p>
+        </div>
+        <div class="stat">
+          <p class="num">⅓</p>
+          <p>fewer server stalls and timeouts, from reliability work across the platform.</p>
+        </div>
       </div>
-      <div class="timeline">
-        <!-- Alt -->
-        <div class="timeline-item fade-up">
-          <div class="timeline-marker">
-            <div class="timeline-dot"></div>
-            <div class="timeline-line"></div>
-          </div>
-          <div class="timeline-card">
-            <div class="card-header">
-              <div>
-                <span class="card-date">May 2026 — Present</span>
-                <h3 class="card-title">Senior Fullstack Engineer</h3>
-                <span class="card-company">Alt</span>
-              </div>
-              <div class="card-icon">
-                <img class="company-logo logo-contain" src="assets/alt_logo.svg" alt="Alt logo">
-              </div>
+    </section>
+
+    <!-- Work -->
+    <section class="work band" id="work">
+      <h2 class="section-title">Work</h2>
+      <ol class="roles">
+        <li class="role">
+          <div class="when"><span class="year">2026</span><span class="span">May 2026 — Now</span></div>
+          <div class="what">
+            <div class="who">
+              <img class="logo logo-alt" src="assets/alt_logo.svg" alt="" width="48" height="20">
+              <h3>Alt</h3>
+              <p class="title">Senior Fullstack Engineer</p>
             </div>
-            <p class="card-role">Full-stack engineer at Alt, the modern way to buy and sell trading cards: weekly auctions, a secure vault, pricing data and cash advances for sports and Pokémon card collectors.</p>
-            <ul class="card-highlights">
+            <p class="summary">The modern way to buy and sell trading cards: weekly auctions, a secure vault, pricing data and cash advances for sports and Pokémon card collectors.</p>
+            <ul>
               <li>Led the rebuild of marketplace search across mobile and web, making sold-listing search ~6x faster and handling 2x peak auction traffic with 5x capacity to spare.</li>
               <li>Built bulk intake tooling for the operations team.</li>
               <li>Built the mobile app for auditing cards at live events, now the standard process at every show.</li>
               <li>Strengthened platform security and reliability, blocking 10x more malicious traffic and cutting server stalls and timeouts by about a third.</li>
             </ul>
-            <div class="card-tags">
-              <span class="tag">Fullstack</span>
-              <span class="tag">Search</span>
-              <span class="tag">Mobile</span>
-              <span class="tag">Security</span>
-              <span class="tag">Reliability</span>
-            </div>
+            <p class="tags">Fullstack · Search · Mobile · Security · Reliability</p>
           </div>
-        </div>
+        </li>
 
-        <!-- SPARQ -->
-        <div class="timeline-item fade-up">
-          <div class="timeline-marker">
-            <div class="timeline-dot"></div>
-            <div class="timeline-line"></div>
-          </div>
-          <div class="timeline-card">
-            <div class="card-header">
-              <div>
-                <span class="card-date">Jun 2020 — Mar 2026</span>
-                <h3 class="card-title">Sr. Developer</h3>
-                <span class="card-company">SPARQ</span>
-              </div>
-              <div class="card-icon">
-                <!-- Placeholder for company logo -->
-                <img class="company-logo" src="assets/sparqrating_logo.jpg" alt="SPARQ logo">
-              </div>
+        <li class="role">
+          <div class="when"><span class="year">2020</span><span class="span">Jun 2020 — Mar 2026</span></div>
+          <div class="what">
+            <div class="who">
+              <img class="logo" src="assets/sparqrating_logo.jpg" alt="" width="40" height="40">
+              <h3>SPARQ</h3>
+              <p class="title">Senior Developer</p>
             </div>
-            <p class="card-role">Lead fullstack/mobile engineer accountable for architecture and delivery across web, backend, and Android/iOS.</p>
-            <ul class="card-highlights">
+            <p class="summary">Lead full-stack and mobile engineer, accountable for architecture and delivery across web, backend, Android and iOS.</p>
+            <ul>
               <li>Led end-to-end delivery across Next.js/React and Node.js (Fastify), improving reliability and accelerating release cadence.</li>
               <li>Designed and launched a React Native Android app used at SPARQ combines for onsite data capture and realtime evaluations.</li>
               <li>Built media pipelines with FFmpeg and cloud storage/CDN, enabling robust capture, transcode, and low-latency playback.</li>
               <li>Established engineering best practices (code reviews, modular architecture) and mentored teammates.</li>
             </ul>
-            <div class="card-video">
-              <video src="assets/sparq-1.mp4" autoplay loop muted playsinline></video>
-            </div>
-            <div class="card-tags">
-              <span class="tag">TypeScript</span>
-              <span class="tag">Next.js</span>
-              <span class="tag">React Native</span>
-              <span class="tag">Android (Kotlin)</span>
-              <span class="tag">iOS (Swift)</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">Fastify</span>
-              <span class="tag">FFmpeg</span>
-              <span class="tag">AWS Lambda</span>
-              <span class="tag">Cursor</span>
-              <span class="tag">Claude Code</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">Redis</span>
-            </div>
+            <p class="tags">TypeScript · Next.js · React Native · Android (Kotlin) · iOS (Swift) · Node.js · Fastify · FFmpeg · AWS Lambda · MySQL · Redis</p>
           </div>
-        </div>
+          <div class="media">
+            <video src="assets/sparq-1.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          </div>
+        </li>
 
-        <!-- Workbay -->
-        <div class="timeline-item fade-up">
-          <div class="timeline-marker">
-            <div class="timeline-dot"></div>
-            <div class="timeline-line"></div>
-          </div>
-          <div class="timeline-card">
-            <div class="card-header">
-              <div>
-                <span class="card-date">Nov 2015 — May 2020</span>
-                <h3 class="card-title">Sr. Software Developer</h3>
-                <span class="card-company">Workbay LLC</span>
-              </div>
-              <div class="card-icon">
-                <img class="company-logo" src="assets/workbay_logo.jpg" alt="Workbay logo">
-              </div>
+        <li class="role">
+          <div class="when"><span class="year">2015</span><span class="span">Nov 2015 — May 2020</span></div>
+          <div class="what">
+            <div class="who">
+              <img class="logo" src="assets/workbay_logo.jpg" alt="" width="40" height="40">
+              <h3>Workbay</h3>
+              <p class="title">Senior Software Developer</p>
             </div>
-            <p class="card-role">Fullstack and mobile developer on remote, cross-functional teams.</p>
-            <ul class="card-highlights">
+            <p class="summary">Full-stack and mobile developer on remote, cross-functional teams.</p>
+            <ul>
               <li>Delivered production Android (Java) and iOS (Swift) features end-to-end, from spec through store release.</li>
               <li>Unified two native apps into a single React Native codebase, reducing duplication and accelerating feature delivery.</li>
               <li>Built AngularJS SPA modules and REST integrations; refactored legacy code to improve performance and maintainability.</li>
               <li>Implemented location-aware experiences with Google Maps APIs across Java, Swift, and JavaScript.</li>
             </ul>
-            <div class="card-video">
-              <video src="assets/workbay.mp4" autoplay loop muted playsinline></video>
-            </div>
-            <div class="card-tags">
-              <span class="tag">React Native</span>
-              <span class="tag">Android (Java)</span>
-              <span class="tag">iOS (Swift)</span>
-              <span class="tag">AngularJS</span>
-              <span class="tag">Google Maps SDK</span>
-            </div>
+            <p class="tags">React Native · Android (Java) · iOS (Swift) · AngularJS · Google Maps SDK</p>
           </div>
-        </div>
+          <div class="media">
+            <video src="assets/workbay.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          </div>
+        </li>
 
-        <!-- Quore -->
-        <div class="timeline-item fade-up">
-          <div class="timeline-marker">
-            <div class="timeline-dot"></div>
-          </div>
-          <div class="timeline-card">
-            <div class="card-header">
-              <div>
-                <span class="card-date">Jun 2015 — Nov 2015</span>
-                <h3 class="card-title">Software Developer</h3>
-                <span class="card-company">Quore Systems</span>
-              </div>
-              <div class="card-icon">
-                <img class="company-logo" src="assets/quore_logo.jpg" alt="Quore logo">
-              </div>
+        <li class="role">
+          <div class="when"><span class="year">2015</span><span class="span">Jun 2015 — Nov 2015</span></div>
+          <div class="what">
+            <div class="who">
+              <img class="logo" src="assets/quore_logo.jpg" alt="" width="40" height="40">
+              <h3>Quore Systems</h3>
+              <p class="title">Software Developer</p>
             </div>
-            <p class="card-role">Contributor across web and mobile for a hotel management platform in Nashville.</p>
-            <ul class="card-highlights">
+            <p class="summary">Web and mobile contributor on a hotel management platform in Nashville.</p>
+            <ul>
               <li>Shipped PHP/MySQL features and data integrations; improved query efficiency and reliability.</li>
               <li>Added features and fixes in existing Android (Java) and jQuery Mobile applications.</li>
               <li>Partnered with design and QA to deliver UI improvements; served as frontend lead on select modules.</li>
             </ul>
-            <div class="card-tags">
-              <span class="tag">PHP</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">Android</span>
-              <span class="tag">jQuery Mobile</span>
-            </div>
+            <p class="tags">PHP · MySQL · Android · jQuery Mobile</p>
           </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Stack -->
+    <section class="stack band" id="stack">
+      <h2 class="section-title">Stack</h2>
+      <div class="stack-grid">
+        <div>
+          <h3>Frontend</h3>
+          <ul><li>React</li><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>HTML &amp; CSS</li></ul>
+        </div>
+        <div>
+          <h3>Backend</h3>
+          <ul><li>Node.js</li><li>Fastify</li><li>MySQL</li><li>Redis</li><li>PHP</li></ul>
+        </div>
+        <div>
+          <h3>Mobile</h3>
+          <ul><li>React Native</li><li>Swift</li><li>Kotlin</li><li>Java</li></ul>
+        </div>
+        <div>
+          <h3>Cloud &amp; tools</h3>
+          <ul><li>AWS Lambda &amp; S3</li><li>FFmpeg</li><li>CDN media delivery</li><li>Claude Code</li><li>Cursor</li></ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Skills Section -->
-  <section class="section skills" id="skills">
-    <div class="container">
-      <div class="section-header fade-up">
-        <span class="section-tag">03 / Skills</span>
-        <h2 class="section-title">My <span class="gradient-text">toolbox</span></h2>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-group fade-up">
-          <h3 class="skill-group-title">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            Frontend
-          </h3>
-          <div class="skill-items">
-            <div class="skill-item">
-              <span class="skill-name">React + Next.js</span>
-              <div class="skill-bar"><div class="skill-fill" style="--fill: 95%"></div></div>
-            </div>
-            <div class="skill-item">
-              <span class="skill-name">HTML5 / CSS3 / JS</span>
-              <div class="skill-bar"><div class="skill-fill" style="--fill: 95%"></div></div>
-            </div>
-            <div class="skill-item">
-              <span class="skill-name">Tailwind CSS</span>
-              <div class="skill-bar"><div class="skill-fill" style="--fill: 90%"></div></div>
-            </div>
-          </div>
+    <!-- About -->
+    <section class="about band" id="about">
+      <h2 class="section-title">About</h2>
+      <div class="about-body">
+        <p class="about-lead">I've spent over a decade shipping production apps across the web, native Android, native iOS and React Native, from first concept through store release.</p>
+        <div class="about-cols">
+          <p>As a lead architect I work across React and Next.js, Node.js with Fastify, and AWS, building everything from FFmpeg media pipelines to backend services that hold up under auction-day traffic. I care about clean architecture, performance and fast iteration.</p>
+          <p>I'm deeply invested in AI-augmented development, using tools like Claude Code and Cursor every day and exploring how they change the way products get built. The engineers who thrive next will be the ones who learn to work with these tools, not against them.</p>
         </div>
-
-        <div class="skill-group fade-up">
-          <h3 class="skill-group-title">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            Backend
-          </h3>
-          <div class="skill-items">
-            <div class="skill-item">
-              <span class="skill-name">Node.js</span>
-              <div class="skill-bar"><div class="skill-fill" style="--fill: 92%"></div></div>
-            </div>
-            <div class="skill-item">
-              <span class="skill-name">Fastify</span>
-              <div class="skill-bar"><div class="skill-fill" style="--fill: 90%"></div></div>
-            </div>
-            <div class="skill-item">
-              <span class="skill-name">AWS Lambda</span>
-              <div class="skill-bar"><div class="skill-fill" style="--fill: 85%"></div></div>
-            </div>
+        <div class="edu">
+          <p class="edu-year">2015</p>
+          <div>
+            <h3>Austin Peay State University</h3>
+            <p>BS in Computer Science, minor in Mobile Software Technology. Clarksville, TN.</p>
+            <p class="tags">3.74 GPA · TA and tutor, CSCI department</p>
           </div>
-        </div>
-
-        <div class="skill-group fade-up">
-          <h3 class="skill-group-title">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            Mobile
-          </h3>
-          <div class="skill-items">
-            <div class="skill-item">
-              <span class="skill-name">React Native</span>
-              <div class="skill-bar"><div class="skill-fill" style="--fill: 93%"></div></div>
-            </div>
-            <div class="skill-item">
-              <span class="skill-name">Android / Kotlin / Java</span>
-              <div class="skill-bar"><div class="skill-fill" style="--fill: 88%"></div></div>
-            </div>
-            <div class="skill-item">
-              <span class="skill-name">iOS / Swift</span>
-              <div class="skill-bar"><div class="skill-fill" style="--fill: 80%"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-group fade-up">
-          <h3 class="skill-group-title">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-            Tools & Other
-          </h3>
-          <div class="skill-items">
-            <div class="skill-item">
-              <span class="skill-name">FFmpeg</span>
-              <div class="skill-bar"><div class="skill-fill" style="--fill: 85%"></div></div>
-            </div>
-            <div class="skill-item">
-              <span class="skill-name">AWS (S3, Lambda)</span>
-              <div class="skill-bar"><div class="skill-fill" style="--fill: 87%"></div></div>
-            </div>
-            <div class="skill-item">
-              <span class="skill-name">Claude Code</span>
-              <div class="skill-bar"><div class="skill-fill" style="--fill: 82%"></div></div>
-            </div>
-          </div>
+          <img src="assets/apsu.svg" alt="" class="edu-logo" width="56" height="56">
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Education Section -->
-  <section class="section education" id="education">
-    <div class="container">
-      <div class="section-header fade-up">
-        <span class="section-tag">04 / Education</span>
-        <h2 class="section-title">Where I <span class="gradient-text">studied</span></h2>
-      </div>
-      <div class="education-card fade-up">
-        <div class="edu-icon">
-          <img src="assets/apsu.svg" alt="Austin Peay State University" class="edu-logo">
+    <!-- Contact -->
+    <section class="contact band" id="contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-body">
+        <p class="contact-lead">Always happy to talk about new projects, hard product problems or a chance to be part of something great.</p>
+        <div class="email-row">
+          <a class="email" href="mailto:samjjbennett@gmail.com">samjjbennett@gmail.com</a>
+          <button type="button" class="copy" id="copyEmail" data-email="samjjbennett@gmail.com">Copy</button>
         </div>
-        <div class="edu-content">
-          <span class="edu-year">2015</span>
-          <h3 class="edu-school">Austin Peay State University</h3>
-          <p class="edu-degree">BS: Computer Science &mdash; Minor: Mobile Software Technology</p>
-          <p class="edu-location">Clarksville, TN</p>
-          <div class="edu-highlights">
-            <span class="edu-badge">3.74 GPA</span>
-            <span class="edu-badge">TA / Tutor — CSCI Dept</span>
-          </div>
-        </div>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/samjjbennett/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/samjjbennett" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+        </ul>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Contact Section -->
-  <section class="section contact" id="contact">
-    <div class="container">
-      <div class="section-header fade-up">
-        <span class="section-tag">05 / Contact</span>
-        <h2 class="section-title">Let's <span class="gradient-text">connect</span></h2>
-      </div>
-      <p class="contact-subtitle fade-up">
-        I'm always open to discussing new projects, creative ideas, or opportunities to be part of something great.
-      </p>
-      <div class="contact-grid fade-up">
-        <a href="mailto:samjjbennett@gmail.com" class="contact-card">
-          <div class="contact-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          </div>
-          <span class="contact-label">Email</span>
-          <span class="contact-value">samjjbennett@gmail.com</span>
-        </a>
-        <a href="https://github.com/samjjbennett" target="_blank" rel="noopener noreferrer" class="contact-card">
-          <div class="contact-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          </div>
-          <span class="contact-label">GitHub</span>
-          <span class="contact-value">samjjbennett</span>
-        </a>
-        <a href="https://www.linkedin.com/in/samjjbennett/" target="_blank" rel="noopener noreferrer" class="contact-card">
-          <div class="contact-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-          </div>
-          <span class="contact-label">LinkedIn</span>
-          <span class="contact-value">Connect with me</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-inner">
-        <span class="footer-logo">
-          <span class="logo-bracket">{</span> SB <span class="logo-bracket">}</span>
-        </span>
-        <p class="footer-copy">&copy; 2026 Sam Bennett. Built with purpose.</p>
-      </div>
-    </div>
+  <footer class="footer band">
+    <span>© 2026 Sam Bennett</span>
+    <a href="#top">Back to top ↑</a>
   </footer>
 
   <script src="script.js"></script>

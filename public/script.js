@@ -1,211 +1,135 @@
-// ========================================
-// Typing Animation
-// ========================================
-const phrases = [
-  'scalable web apps.',
-  'mobile experiences.',
-  'media pipelines.',
-  'clean architecture.',
-  'performant APIs.',
-  'intuitive interfaces.',
-];
+{
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let phraseIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-const typingEl = document.getElementById('typingText');
-
-function type() {
-  const current = phrases[phraseIndex];
-
-  if (isDeleting) {
-    typingEl.textContent = current.substring(0, charIndex - 1);
-    charIndex--;
-  } else {
-    typingEl.textContent = current.substring(0, charIndex + 1);
-    charIndex++;
-  }
-
-  let delay = isDeleting ? 40 : 70;
-
-  if (!isDeleting && charIndex === current.length) {
-    delay = 2000;
-    isDeleting = true;
-  } else if (isDeleting && charIndex === 0) {
-    isDeleting = false;
-    phraseIndex = (phraseIndex + 1) % phrases.length;
-    delay = 400;
-  }
-
-  setTimeout(type, delay);
-}
-
-type();
-
-// ========================================
-// Hero Glow Mouse Tracking
-// ========================================
-const hero = document.getElementById('hero');
-const glow1 = document.querySelector('.hero-glow-1');
-const glow2 = document.querySelector('.hero-glow-2');
-const glow3 = document.querySelector('.hero-glow-3');
-
-let mouseX = 0;
-let mouseY = 0;
-let currentX1 = 0, currentY1 = 0;
-let currentX2 = 0, currentY2 = 0;
-let currentX3 = 0, currentY3 = 0;
-
-hero.addEventListener('mousemove', (e) => {
-  const rect = hero.getBoundingClientRect();
-  mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-  mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-});
-
-hero.addEventListener('mouseleave', () => {
-  mouseX = 0;
-  mouseY = 0;
-});
-
-function animateGlows() {
-  const ease = 0.04;
-
-  const targetX1 = mouseX * 120;
-  const targetY1 = mouseY * 80;
-  currentX1 += (targetX1 - currentX1) * ease;
-  currentY1 += (targetY1 - currentY1) * ease;
-  glow1.style.transform = `translate(${currentX1}px, ${currentY1}px)`;
-
-  const targetX2 = mouseX * -100;
-  const targetY2 = mouseY * -60;
-  currentX2 += (targetX2 - currentX2) * ease;
-  currentY2 += (targetY2 - currentY2) * ease;
-  glow2.style.transform = `translate(${currentX2}px, ${currentY2}px)`;
-
-  const targetX3 = mouseX * 70 - 50;
-  const targetY3 = mouseY * 90 - 50;
-  currentX3 += (targetX3 - currentX3) * (ease * 0.7);
-  currentY3 += (targetY3 - currentY3) * (ease * 0.7);
-  glow3.style.transform = `translate(calc(-50% + ${currentX3}px), calc(-50% + ${currentY3}px))`;
-
-  requestAnimationFrame(animateGlows);
-}
-
-animateGlows();
-
-// ========================================
-// Navigation
-// ========================================
-const nav = document.getElementById('nav');
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-
-// Scroll effect
-let lastScroll = 0;
-window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY;
-  nav.classList.toggle('scrolled', scrollY > 50);
-  lastScroll = scrollY;
-});
-
-// Mobile toggle
-navToggle.addEventListener('click', () => {
-  navToggle.classList.toggle('active');
-  navLinks.classList.toggle('open');
-  document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
-});
-
-// Close mobile nav on link click
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navToggle.classList.remove('active');
-    navLinks.classList.remove('open');
-    document.body.style.overflow = '';
-  });
-});
-
-// ========================================
-// Scroll Animations (Intersection Observer)
-// ========================================
-const fadeEls = document.querySelectorAll('.fade-up');
-
-const fadeObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        // Stagger siblings
-        const parent = entry.target.parentElement;
-        const siblings = parent.querySelectorAll('.fade-up');
-        let staggerIndex = 0;
-        siblings.forEach((sib, i) => {
-          if (sib === entry.target) staggerIndex = i;
-        });
-
-        setTimeout(() => {
-          entry.target.classList.add('visible');
-        }, staggerIndex * 100);
-
-        fadeObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-);
-
-fadeEls.forEach(el => fadeObserver.observe(el));
-
-// ========================================
-// Skill Bar Animations
-// ========================================
-const skillFills = document.querySelectorAll('.skill-fill');
-
-const skillObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('animate');
-        skillObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.5 }
-);
-
-skillFills.forEach(el => skillObserver.observe(el));
-
-// ========================================
-// Active Nav Link Highlighting
-// ========================================
-const sections = document.querySelectorAll('.section, .hero');
-
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        navLinks.querySelectorAll('a').forEach(link => {
-          link.classList.toggle(
-            'active',
-            link.getAttribute('href') === `#${id}`
-          );
-        });
-      }
-    });
-  },
-  { threshold: 0.3 }
-);
-
-sections.forEach(section => sectionObserver.observe(section));
-
-// ========================================
-// Smooth scroll for anchor links
-// ========================================
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', (e) => {
-    e.preventDefault();
-    const target = document.querySelector(anchor.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+  // ----------------------------------------
+  // Hero name: split into letters, then rise in
+  // ----------------------------------------
+  root.classList.add('js');
+  let i = 0;
+  document.querySelectorAll('.name .word').forEach(word => {
+    const text = word.textContent;
+    word.textContent = '';
+    for (const ch of text) {
+      const span = document.createElement('span');
+      span.className = 'char';
+      span.textContent = ch;
+      span.style.setProperty('--i', i++);
+      span.setAttribute('aria-hidden', 'true');
+      word.appendChild(span);
     }
   });
-});
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
+
+  // ----------------------------------------
+  // Live local time in Tennessee
+  // ----------------------------------------
+  const clock = document.getElementById('clock');
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', second: '2-digit',
+  });
+  const tick = () => { clock.textContent = fmt.format(new Date()); };
+  tick();
+  setInterval(tick, 1000);
+
+  // ----------------------------------------
+  // Scroll progress + nav state
+  // ----------------------------------------
+  const nav = document.getElementById('nav');
+  const bar = document.getElementById('progress');
+  let ticking = false;
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? window.scrollY / max : 0;
+    bar.style.transform = `scaleX(${p})`;
+    nav.classList.toggle('scrolled', window.scrollY > 24);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  // ----------------------------------------
+  // Active section in nav
+  // ----------------------------------------
+  const links = [...document.querySelectorAll('.nav nav a')];
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => sectionObserver.observe(s));
+
+  // ----------------------------------------
+  // Count-up numbers in the impact band
+  // ----------------------------------------
+  const counters = document.querySelectorAll('[data-count]');
+  if (!reduceMotion) {
+    const countObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.count);
+        const start = performance.now();
+        const dur = 1400;
+        const step = now => {
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - (1 - t) ** 4;
+          el.textContent = Math.max(1, Math.round(eased * target));
+          if (t < 1) requestAnimationFrame(step);
+        };
+        el.textContent = '1';
+        requestAnimationFrame(step);
+        countObserver.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(el => countObserver.observe(el));
+  }
+
+  // ----------------------------------------
+  // Pause videos that are off screen
+  // ----------------------------------------
+  const videoObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const v = entry.target;
+      if (entry.isIntersecting && !reduceMotion) v.play().catch(() => {});
+      else v.pause();
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('video').forEach(v => {
+    if (reduceMotion) { v.removeAttribute('autoplay'); v.pause(); }
+    videoObserver.observe(v);
+  });
+
+  // ----------------------------------------
+  // Magnetic buttons
+  // ----------------------------------------
+  if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.btn, .copy, .links a').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.18;
+        const y = (e.clientY - r.top - r.height / 2) * 0.3;
+        el.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  // ----------------------------------------
+  // Copy email
+  // ----------------------------------------
+  const copyBtn = document.getElementById('copyEmail');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copyBtn.dataset.email);
+      copyBtn.textContent = 'Copied';
+      copyBtn.classList.add('done');
+      setTimeout(() => { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('done'); }, 1800);
+    } catch {
+      window.location.href = `mailto:${copyBtn.dataset.email}`;
+    }
+  });
+}
