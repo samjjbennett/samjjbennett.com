@@ -3,9 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "npx serve public -s -l tcp://0.0.0.0:${PORT:-3000}"
+    "start": "npx serve public -c ../serve.json -l tcp://0.0.0.0:${PORT:-3000}",
+    "blog": "node scripts/build-blog.mjs"
   },
   "dependencies": {
     "serve": "^14.2.4"
+  },
+  "devDependencies": {
+    "marked": "18.4.2"
   }
 }
